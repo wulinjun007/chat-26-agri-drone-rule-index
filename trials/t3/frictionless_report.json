@@ -1,0 +1,45 @@
+{
+  "valid": true,
+  "stats": {
+    "tasks": 1,
+    "errors": 0,
+    "warnings": 0,
+    "seconds": 0.122
+  },
+  "warnings": [],
+  "errors": [],
+  "tasks": [
+    {
+      "name": "rules",
+      "type": "table",
+      "valid": true,
+      "place": "rules.csv",
+      "labels": [
+        "名称",
+        "发布机关",
+        "类型",
+        "生效",
+        "到期",
+        "地区",
+        "使用目的",
+        "设备类别",
+        "应用行业",
+        "状态",
+        "核验",
+        "官方链接"
+      ],
+      "stats": {
+        "errors": 0,
+        "warnings": 0,
+        "seconds": 0.122,
+        "md5": "e9bf8560e74088a8d00c55e767eb4aa5",
+        "sha256": "d79acd247c12ee28b2803e51226c31a80f4b8f6435bcfae2381dec0fed69cd1d",
+        "bytes": 2915,
+        "fields": 12,
+        "rows": 10
+      },
+      "warnings": [],
+      "errors": []
+    }
+  ]
+}

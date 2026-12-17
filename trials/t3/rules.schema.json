@@ -1,0 +1,101 @@
+{
+ "fields": [
+  {
+   "name": "名称",
+   "type": "string",
+   "constraints": {
+    "required": true,
+    "unique": true
+   }
+  },
+  {
+   "name": "发布机关",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "类型",
+   "type": "string"
+  },
+  {
+   "name": "生效",
+   "type": "string"
+  },
+  {
+   "name": "到期",
+   "type": "string"
+  },
+  {
+   "name": "地区",
+   "type": "string",
+   "constraints": {
+    "required": true,
+    "enum": [
+     "全国",
+     "湖北",
+     "四川",
+     "广东",
+     "上海"
+    ]
+   }
+  },
+  {
+   "name": "使用目的",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "设备类别",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "应用行业",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "状态",
+   "type": "string",
+   "constraints": {
+    "required": true,
+    "enum": [
+     "现行",
+     "即将到期",
+     "未生效",
+     "已过期",
+     "已过期（对话所述）",
+     "待核验"
+    ]
+   }
+  },
+  {
+   "name": "核验",
+   "type": "string",
+   "constraints": {
+    "required": true,
+    "enum": [
+     "site",
+     "partial",
+     "chat"
+    ]
+   }
+  },
+  {
+   "name": "官方链接",
+   "type": "string",
+   "format": "uri"
+  }
+ ],
+ "primaryKey": [
+  "名称"
+ ]
+}

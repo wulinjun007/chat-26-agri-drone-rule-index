@@ -1,0 +1,56 @@
+<section id="tool" class="tool" aria-label="资料索引工具">
+<div class="sheet" id="idx-sec">
+  <h2 class="tag"><span class="no">A</span>资料索引</h2>
+  <p class="intro">按地区、使用目的、设备类别和应用行业筛选；选一个日期，按生效和到期时间判断每条是现行、即将到期还是已过期。过期的单独放在下面。</p>
+  <form class="filters" id="filters" onsubmit="return false">
+    <label>地区<select id="f-region"><option>全部</option><option>全国</option><option>湖北</option><option>四川</option><option>广东</option><option>上海</option></select></label>
+    <label>使用目的<select id="f-purpose"><option>全部</option><option>植保喷洒</option><option>播种撒肥</option><option>吊运</option><option>监测测绘</option></select></label>
+    <label>设备类别<select id="f-cat"><option>全部</option><option>常规农用（≤150 kg）</option><option>超出常规农用</option></select></label>
+    <label>应用行业<select id="f-ind"><option>全部</option><option>大田</option><option>经济作物</option><option>水产</option><option>林业</option></select></label>
+    <label>核验<select id="f-verify"><option value="全部">全部</option><option value="site">本站核验</option><option value="partial">部分核验</option><option value="chat">对话所述，未核验</option></select></label>
+    <label>按哪天判断<input type="date" id="f-date" value="2026-12-17"></label>
+    <label>「即将到期」提前<select id="f-soon"><option value="30">30 天</option><option value="60" selected>60 天</option><option value="90">90 天</option></select><small>建议值</small></label>
+  </form>
+  <p class="count" id="idx-count" aria-live="polite"></p>
+  <div class="scroll"><table class="spec" id="idx"><caption class="sr">现行与待核验资料</caption><thead><tr><th>名称 / 发布机关</th><th>生效</th><th>到期</th><th>地区</th><th>适用范围</th><th>状态</th><th>核验</th></tr></thead><tbody></tbody></table></div>
+  <h3 class="sub">过期资料（单独标识）</h3>
+  <div class="scroll"><table class="spec old" id="old"><caption class="sr">过期资料</caption><thead><tr><th>名称</th><th>状态</th><th>说明</th></tr></thead><tbody></tbody></table></div>
+  <p class="btns"><button type="button" id="b-csv">导出当前筛选（CSV）</button></p>
+</div>
+<div class="sheet" id="q-sec">
+  <h2 class="tag"><span class="no">B</span>资质路径判定</h2>
+  <p class="intro">填机型和作业情况，按条例、运行规则和培训规定的条文判断属不属于「常规农用作业」，以及要办什么。只覆盖本站核验过的条文。</p>
+  <form class="qform" id="q-form" onsubmit="return false">
+    <label class="ck"><input type="checkbox" id="q-agri" checked> 专门用于植保、播种、投饵等农林牧渔作业</label>
+    <label>最大起飞重量（kg）<input type="number" id="q-mtow" value="90" min="0" step="1"></label>
+    <label>机型分类<select id="q-size"><option>微型</option><option>轻型</option><option>小型</option><option selected>中型</option><option>大型</option></select></label>
+    <label>最大飞行真高（m）<input type="number" id="q-height" value="30" min="0"></label>
+    <label>最大平飞速度（km/h）<input type="number" id="q-speed" value="40" min="0"></label>
+    <label>最大飞行半径（m）<input type="number" id="q-radius" value="1500" min="0"></label>
+    <label class="ck"><input type="checkbox" id="q-area" checked> 在农林牧渔区域上方作业</label>
+    <label class="ck"><input type="checkbox" id="q-air" checked> 在适飞空域内（真高 120 米以上等属管制空域）</label>
+    <label class="ck"><input type="checkbox" id="q-com" checked> 经营性（收费给别人飞）</label>
+  </form>
+  <div id="q-out" class="out" aria-live="polite"></div>
+  <p class="fine">机型分类（微型 / 轻型 / 小型 / 中型 / 大型）按条例的性能指标划分，请以产品标注为准。</p>
+</div>
+<div class="sheet" id="c-sec">
+  <h2 class="tag"><span class="no">C</span>购机回本测算</h2>
+  <p class="intro">补贴按湖北 2026-01-28 公示的四档中央补贴额自动带出（其他省份请手动改）。设备价、亩数、单价和成本都是 <b>示例输入</b>，请换成你自己的。</p>
+  <form class="qform" id="c-form" onsubmit="return false">
+    <label>设备价（元）<input type="number" id="c-price" value="46000" min="0" step="100"><small>示例：对话里 3.2—6 万的中间值</small></label>
+    <label>药液箱额定容量（L）<input type="number" id="c-tank" value="30" min="0"></label>
+    <label>补贴（元）<input type="number" id="c-sub" value="8000" min="0" step="100"><small id="c-subhint"></small></label>
+    <label>一年作业亩数<input type="number" id="c-mu" value="3000" min="0" step="100"><small>示例输入</small></label>
+    <label>服务单价（元/亩）<input type="number" id="c-up" value="8" min="0" step="0.5"><small>示例输入</small></label>
+    <label>每亩直接成本，不含折旧（元/亩）<input type="number" id="c-cost" value="4" min="0" step="0.5"><small>示例输入：电池、人工、运输；药剂由谁出差别很大</small></label>
+  </form>
+  <div id="c-out" class="out" aria-live="polite"></div>
+  <div class="chatcheck" id="c-chat"></div>
+</div>
+<div class="sheet" id="k-sec">
+  <h2 class="tag"><span class="no">D</span>对话说法核对</h2>
+  <p class="intro">把对话回复里的关键说法逐条和本站抓到的官方原文对一遍。</p>
+  <div class="scroll"><table class="spec" id="claims"><caption class="sr">对话说法核对</caption><thead><tr><th>对话说法</th><th>结论</th><th>依据</th></tr></thead><tbody></tbody></table></div>
+</div>
+</section>

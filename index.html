@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>农业无人机资料索引 · 规则时效、资质路径与回本测算</title>
+<meta name="description" content="按地区、使用目的、设备类别和应用行业整理的农业无人机规则索引：每条带生效时间、适用范围和官方链接，过期资料单独标出；附资质路径判定和购机回本测算。">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#tool">跳到资料索引</a>
+<header class="top">
+  <div class="bag">
+    <div class="main">
+      <div class="kicker">No.26 · 农资规格 · AGRI-DRONE RULE INDEX</div>
+      <h1>农业无人机资料索引</h1>
+      <p class="lead">打算买植保机、开飞防队之前，先把规则查清楚：哪条现在有效、哪条快到期、哪种作业要执照、补贴按什么分档。每条规则都写明生效时间、适用范围和官方链接。</p>
+    </div>
+    <div class="specbox" aria-label="本站数据概况">
+      <div><span>官方原文已核</span><b>4 份</b></div>
+      <div><span>部分核验</span><b>1 份</b></div>
+      <div><span>对话所述待核</span><b>5 条</b></div>
+      <div><span>核验日期</span><b>2026-12-17</b></div>
+    </div>
+  </div>
+  <nav class="toc" aria-label="目录"><a href="#tool">索引</a><a href="#q-sec">资质</a><a href="#c-sec">回本</a><a href="#k-sec">核对</a><a href="#s01">01 方案</a><a href="#s02">02 AI 思维</a><a href="#s03">03 仓库</a><a href="#s04">04 第一性</a><a href="#s06">06 放大</a><a href="#s07">07 风险</a><a href="#s08">08 模型</a><a href="#s09">09 去 AI 味</a><a href="#verify">10 验证</a></nav>
+</header>
+<main>
+<section class="honest" aria-labelledby="honest-h">
+  <h2 id="honest-h">数据边界</h2>
+  <p>对话里 Grok 说已生成 Markdown 和 Excel 两份附件、参考了 90 个来源，本站拿不到附件，只能用回复正文。正文里的价格、成本、服务单价和地区政策 <b>来源：用户 Grok 对话，未独立核验</b>。</p>
+  <p>本站在 2026-12-17 抓取并核对了 4 份官方原文：国务院、中央军委《无人驾驶航空器飞行管理暂行条例》，交通运输部《民用无人驾驶航空器运行安全管理规则》，农业农村部《农用无人驾驶航空器操控员培训管理规定（试行）》，湖北植保无人机补贴额调整公示。对话里有一条说法和条例原文对不上，见 D 区。</p>
+</section>
+<section id="tool" class="tool" aria-label="资料索引工具">
+<div class="sheet" id="idx-sec">
+  <h2 class="tag"><span class="no">A</span>资料索引</h2>
+  <p class="intro">按地区、使用目的、设备类别和应用行业筛选；选一个日期，按生效和到期时间判断每条是现行、即将到期还是已过期。过期的单独放在下面。</p>
+  <form class="filters" id="filters" onsubmit="return false">
+    <label>地区<select id="f-region"><option>全部</option><option>全国</option><option>湖北</option><option>四川</option><option>广东</option><option>上海</option></select></label>
+    <label>使用目的<select id="f-purpose"><option>全部</option><option>植保喷洒</option><option>播种撒肥</option><option>吊运</option><option>监测测绘</option></select></label>
+    <label>设备类别<select id="f-cat"><option>全部</option><option>常规农用（≤150 kg）</option><option>超出常规农用</option></select></label>
+    <label>应用行业<select id="f-ind"><option>全部</option><option>大田</option><option>经济作物</option><option>水产</option><option>林业</option></select></label>
+    <label>核验<select id="f-verify"><option value="全部">全部</option><option value="site">本站核验</option><option value="partial">部分核验</option><option value="chat">对话所述，未核验</option></select></label>
+    <label>按哪天判断<input type="date" id="f-date" value="2026-12-17"></label>
+    <label>「即将到期」提前<select id="f-soon"><option value="30">30 天</option><option value="60" selected>60 天</option><option value="90">90 天</option></select><small>建议值</small></label>
+  </form>
+  <p class="count" id="idx-count" aria-live="polite"></p>
+  <div class="scroll"><table class="spec" id="idx"><caption class="sr">现行与待核验资料</caption><thead><tr><th>名称 / 发布机关</th><th>生效</th><th>到期</th><th>地区</th><th>适用范围</th><th>状态</th><th>核验</th></tr></thead><tbody></tbody></table></div>
+  <h3 class="sub">过期资料（单独标识）</h3>
+  <div class="scroll"><table class="spec old" id="old"><caption class="sr">过期资料</caption><thead><tr><th>名称</th><th>状态</th><th>说明</th></tr></thead><tbody></tbody></table></div>
+  <p class="btns"><button type="button" id="b-csv">导出当前筛选（CSV）</button></p>
+</div>
+<div class="sheet" id="q-sec">
+  <h2 class="tag"><span class="no">B</span>资质路径判定</h2>
+  <p class="intro">填机型和作业情况，按条例、运行规则和培训规定的条文判断属不属于「常规农用作业」，以及要办什么。只覆盖本站核验过的条文。</p>
+  <form class="qform" id="q-form" onsubmit="return false">
+    <label class="ck"><input type="checkbox" id="q-agri" checked> 专门用于植保、播种、投饵等农林牧渔作业</label>
+    <label>最大起飞重量（kg）<input type="number" id="q-mtow" value="90" min="0" step="1"></label>
+    <label>机型分类<select id="q-size"><option>微型</option><option>轻型</option><option>小型</option><option selected>中型</option><option>大型</option></select></label>
+    <label>最大飞行真高（m）<input type="number" id="q-height" value="30" min="0"></label>
+    <label>最大平飞速度（km/h）<input type="number" id="q-speed" value="40" min="0"></label>
+    <label>最大飞行半径（m）<input type="number" id="q-radius" value="1500" min="0"></label>
+    <label class="ck"><input type="checkbox" id="q-area" checked> 在农林牧渔区域上方作业</label>
+    <label class="ck"><input type="checkbox" id="q-air" checked> 在适飞空域内（真高 120 米以上等属管制空域）</label>
+    <label class="ck"><input type="checkbox" id="q-com" checked> 经营性（收费给别人飞）</label>
+  </form>
+  <div id="q-out" class="out" aria-live="polite"></div>
+  <p class="fine">机型分类（微型 / 轻型 / 小型 / 中型 / 大型）按条例的性能指标划分，请以产品标注为准。</p>
+</div>
+<div class="sheet" id="c-sec">
+  <h2 class="tag"><span class="no">C</span>购机回本测算</h2>
+  <p class="intro">补贴按湖北 2026-01-28 公示的四档中央补贴额自动带出（其他省份请手动改）。设备价、亩数、单价和成本都是 <b>示例输入</b>，请换成你自己的。</p>
+  <form class="qform" id="c-form" onsubmit="return false">
+    <label>设备价（元）<input type="number" id="c-price" value="46000" min="0" step="100"><small>示例：对话里 3.2—6 万的中间值</small></label>
+    <label>药液箱额定容量（L）<input type="number" id="c-tank" value="30" min="0"></label>
+    <label>补贴（元）<input type="number" id="c-sub" value="8000" min="0" step="100"><small id="c-subhint"></small></label>
+    <label>一年作业亩数<input type="number" id="c-mu" value="3000" min="0" step="100"><small>示例输入</small></label>
+    <label>服务单价（元/亩）<input type="number" id="c-up" value="8" min="0" step="0.5"><small>示例输入</small></label>
+    <label>每亩直接成本，不含折旧（元/亩）<input type="number" id="c-cost" value="4" min="0" step="0.5"><small>示例输入：电池、人工、运输；药剂由谁出差别很大</small></label>
+  </form>
+  <div id="c-out" class="out" aria-live="polite"></div>
+  <div class="chatcheck" id="c-chat"></div>
+</div>
+<div class="sheet" id="k-sec">
+  <h2 class="tag"><span class="no">D</span>对话说法核对</h2>
+  <p class="intro">把对话回复里的关键说法逐条和本站抓到的官方原文对一遍。</p>
+  <div class="scroll"><table class="spec" id="claims"><caption class="sr">对话说法核对</caption><thead><tr><th>对话说法</th><th>结论</th><th>依据</th></tr></thead><tbody></tbody></table></div>
+</div>
+</section>
+
+<section class="gallery" aria-label="插图">
+  <figure><img data-img="hero" alt="插图：植保无人机飞过稻田，套色印刷风格（AI 生成）" width="960" height="540"><figcaption>插图 A　稻田上的植保机（<span class="ai">AI 生成</span>；喷雾画成红点是印刷效果，没有品牌，不对应任何真实机型）</figcaption></figure>
+  <figure><img data-img="field" alt="插图：几个人在田边折叠桌上看地块图，旁边放着无人机和电池箱（AI 生成）" width="960" height="720"><figcaption>插图 B　作业前对地块（<span class="ai">AI 生成</span>；示意图，人物和场景都不是真实的）</figcaption></figure>
+</section>
+<article class="doc">
+<blockquote>
+<p>来源对话：Grok「农业与无人机行业知识产品索引」（资产57）。用户要检索民航局、农业农村部门、设备厂商和公开培训资料，按地区、使用目的、设备类别和应用行业建索引，重点研究采购需求、岗位要求、资质路径、成本构成、服务合同和商业模式；每条规则保留生效时间、适用范围和官方链接，过期资料单独标识。Grok 回复说已生成 Markdown 和 Excel 两份附件，本站拿不到附件，只能用回复正文。正文里的数字 <strong>来源：用户 Grok 对话，未独立核验</strong>。</p>
+</blockquote>
+<h2 id="s01">01 方案</h2>
+<h3>专家 4 问</h3>
+<ol>
+<li><strong>谁会为这份索引付钱？</strong> 准备买植保机的种植户和合作社、想开飞防服务队的人、要做政府统防统治项目的服务组织。他们的共同问题是「我这种情况要办什么、能拿多少补贴、多久回本」，不是想读一份法规清单。（推断）</li>
+<li><strong>索引最容易错在哪？</strong> 时效和适用范围。对话里有一句「商业经营需要 CAAC 执照」，本站对照条例第十六条原文：常规农用作业人员不需要执照，条文没有区分经营与否。一份索引只要错一条资质结论，用户就会多花钱或者违规。所以每条都要能点回官方原文。</li>
+<li><strong>「过期」怎么判断？</strong> 不能靠人工记。每条存生效日和到期日，按用户选的日期自动算现行 / 即将到期 / 已过期。2024—2026 年补贴实施意见按文件名看 2026-12-31 到期（推断），本站核验日 2026-12-17 已经在 60 天提醒线内。</li>
+<li><strong>数字能不能直接用？</strong> 对话给的设备价 3.2—6 万元、作业成本约 8 元/亩、服务价 3.5—10 元/亩、中央补贴最高约 6000—14400 元，都没有来源可查，本站全部标「未核验」。能核到的只有湖北 2026-01-28 公示的四档中央补贴额（4000 / 6000 / 8000 / 10400 元），而且和对话的区间对不上。</li>
+</ol>
+<h3>重写后的需求（①–⑤）</h3>
+<p>① <strong>用户和触发点</strong>：准备买第一台植保机或者开飞防队的人；触发点是看到补贴政策、或者被经销商告知「要考证」的时候。（推断）</p>
+<p>② <strong>MVP</strong>：本站四块。A 资料索引：10 条资料，带生效 / 到期 / 地区 / 用途 / 设备类别 / 行业 / 官方链接 / 核验状态，可按日期判断时效，过期单列，可导出 CSV；B 资质路径判定：按条例的常规农用条件逐条判断，给出要办的事和条文出处；C 购机回本测算：补贴按湖北档次自动带出；D 对话说法核对：8 条说法逐条给结论。</p>
+<p>③ <strong>定价阶梯（建议值）</strong>：网页免费；¥29 各省补贴档次表 + 到期提醒（每季度更新一次）；¥299 一次「买机前咨询」（按你的机型、地区、作业量算补贴和回本，列要办的证）；¥1999/年 给飞防服务组织的合同条款模板 + 政策变动推送。全部是建议值，没有验证过付费意愿。</p>
+<p>④ <strong>7 天验证</strong>：D1 在 2 个植保机用户群里发 A 区链接，记录有多少人点进官方原文；D2–D3 找 3 位准备买机的人，用 B、C 区陪他们算一遍，记下他们最关心的是补贴还是资质；D4 把湖北以外 2 个省的补贴档次补进索引（只录有官方链接的）；D5 问 3 位飞防队负责人愿不愿意为合同模板付费；D6–D7 汇总：如果没人关心时效提醒，就砍掉订阅档，只留一次性咨询。</p>
+<p>⑤ <strong>标题、展示结构、风险</strong>：标题「农业无人机资料索引」；首屏写清数据边界和已核验的 4 份原文；接着是可筛选的索引表、资质判定、回本测算和说法核对。最大风险是政策一变索引就过时，所以每条都写核验日期，并建议用 changedetection.io 盯官方页面（见 03）。</p>
+<p><strong>对话数字复算</strong>：</p>
+<ul>
+<li>设备价「3.2—6 万元」的中间值是 (32000 + 60000) ÷ 2 = 46000 元，本站把它当回本测算的示例输入。</li>
+<li>作业成本「约 8 元/亩（含折旧）」和服务价「3.5—10 元/亩」放在一起：每亩利润在 3.5 − 8 = −4.5 元到 10 − 8 = +2 元之间，价格低于 8 元的那一段是亏的。两个数可能口径不同（是否含药剂），对话没说明。</li>
+<li>中央补贴「最高约 6000—14400 元」：湖北调整后最高档是 10400 元（50L 及以上），比 14400 少 4000 元；最低档 4000 元也不在 6000—14400 内。其他省份本站没有核。</li>
+<li>按示例输入（46000 元，30L 档补贴 8000 元，一年 3000 亩，单价 8 元，直接成本 4 元）：自付 38000 元，每亩毛利 4 元，一年 12000 元，38000 ÷ 12000 ≈ 3.2 年，累计约 9500 亩回本。这只是演示，示例输入不是数据。</li>
+</ul>
+<h2 id="s02">02 年薪四档的 AI 思维（推断）</h2>
+<table>
+<thead>
+<tr>
+<th>档位</th>
+<th>怎么用 AI 做这件事</th>
+<th>评估闭环</th>
+<th>对抗检查</th>
+<th>目标函数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>30–80w</td>
+<td>让 AI 列一份「农业无人机政策大全」</td>
+<td>看着全</td>
+<td>无</td>
+<td>条目数</td>
+</tr>
+<tr>
+<td>100–300w</td>
+<td>每条要求附官方链接和生效日期，按地区和用途分类</td>
+<td>抽查链接能否打开、日期对不对</td>
+<td>问「这条现在还有效吗」</td>
+<td>带链接条目占比</td>
+</tr>
+<tr>
+<td>500w–千万</td>
+<td>把时效和资质条件写成可执行规则，对话说法逐条对原文</td>
+<td>真实用户按判定结果去办证，有没有被退回</td>
+<td>专找 AI 说法和原文矛盾的地方（如「商业经营需执照」）</td>
+<td>判定错误率</td>
+</tr>
+<tr>
+<td>上亿</td>
+<td>自动监控官方页面变化，规则改动推送到每个受影响的用户和合同</td>
+<td>政策变动到用户收到提醒的时间</td>
+<td>伪造的「内部政策」、过期文件被转载成新文件</td>
+<td>用户因规则变动遭受的损失</td>
+</tr>
+</tbody>
+</table>
+<p>全部是推断。</p>
+<h2 id="s03">03 GitHub 仓库调研</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>仓库</th>
+<th>★</th>
+<th>许可</th>
+<th>最新提交</th>
+<th>适配</th>
+<th>协同</th>
+<th>追踪</th>
+<th>维护</th>
+<th>总分</th>
+<th>状态</th>
+<th>可借机制</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://github.com/simonw/datasette">simonw/datasette</a></td>
+<td>11,823</td>
+<td>Apache-2.0</td>
+<td>1b5acfa 2026-12-16</td>
+<td>32</td>
+<td>26</td>
+<td>14</td>
+<td>10</td>
+<td><strong>82</strong></td>
+<td>实测通过</td>
+<td>把 CSV / SQLite 发布成可查询的网页和 JSON 接口</td>
+<td>t3：导入索引 10 行，按地区=湖北查到 1 行</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://github.com/dgtlmoon/changedetection.io">dgtlmoon/changedetection.io</a></td>
+<td>36,479</td>
+<td>Apache-2.0</td>
+<td>9c3ed97 2026-12-17</td>
+<td>31</td>
+<td>22</td>
+<td>18</td>
+<td>9</td>
+<td><strong>80</strong></td>
+<td>实测受限</td>
+<td>监控网页变化并提醒</td>
+<td>服务端应用，未在本机部署；用于盯官方政策页面</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://github.com/frictionlessdata/frictionless-py">frictionlessdata/frictionless-py</a></td>
+<td>864</td>
+<td>MIT</td>
+<td>a89290d 2026-11-24</td>
+<td>30</td>
+<td>24</td>
+<td>16</td>
+<td>9</td>
+<td><strong>79</strong></td>
+<td>实测通过</td>
+<td>用 schema 校验表格数据</td>
+<td>t3：正确表 0 错误；改坏的表抓出 2 处</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://github.com/farmOS/farmOS">farmOS/farmOS</a></td>
+<td>1,401</td>
+<td>GPL-2.0</td>
+<td>13b41e9 2026-12-16</td>
+<td>26</td>
+<td>22</td>
+<td>14</td>
+<td>7</td>
+<td><strong>69</strong></td>
+<td>源码或文档可见</td>
+<td>农场作业记录系统</td>
+<td>飞防作业记录、地块</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://github.com/OpenDroneMap/WebODM">OpenDroneMap/WebODM</a></td>
+<td>4,335</td>
+<td>AGPL-3.0</td>
+<td>be94a38 2026-12-14</td>
+<td>22</td>
+<td>20</td>
+<td>12</td>
+<td>7</td>
+<td><strong>61</strong></td>
+<td>源码或文档可见</td>
+<td>航拍影像处理网页端</td>
+<td>仓库已迁到 WebODM/WebODM；AGPL</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="https://github.com/mavlink/qgroundcontrol">mavlink/qgroundcontrol</a></td>
+<td>5,183</td>
+<td>Apache-2.0</td>
+<td>22c37ba 2026-12-16</td>
+<td>20</td>
+<td>18</td>
+<td>12</td>
+<td>9</td>
+<td><strong>59</strong></td>
+<td>源码或文档可见</td>
+<td>地面站：航线规划</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="https://github.com/qgis/QGIS">qgis/QGIS</a></td>
+<td>15,015</td>
+<td>GPL-2.0</td>
+<td>fabf827 2026-12-17</td>
+<td>20</td>
+<td>18</td>
+<td>12</td>
+<td>8</td>
+<td><strong>58</strong></td>
+<td>源码或文档可见</td>
+<td>GIS：地块面积、作业范围</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="https://github.com/OpenDroneMap/ODM">OpenDroneMap/ODM</a></td>
+<td>6,706</td>
+<td>AGPL-3.0</td>
+<td>57b7e6a 2026-12-16</td>
+<td>20</td>
+<td>18</td>
+<td>12</td>
+<td>7</td>
+<td><strong>57</strong></td>
+<td>源码或文档可见</td>
+<td>航拍影像生成正射图</td>
+<td>AGPL</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="https://github.com/PX4/PX4-Autopilot">PX4/PX4-Autopilot</a></td>
+<td>13,263</td>
+<td>BSD-3-Clause</td>
+<td>3705e0b 2026-12-17</td>
+<td>16</td>
+<td>16</td>
+<td>12</td>
+<td>10</td>
+<td><strong>54</strong></td>
+<td>源码或文档可见</td>
+<td>飞控固件</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="https://github.com/ArduPilot/MissionPlanner">ArduPilot/MissionPlanner</a></td>
+<td>2,441</td>
+<td>GPL-3.0</td>
+<td>2dfa90e 2026-12-16</td>
+<td>18</td>
+<td>16</td>
+<td>12</td>
+<td>7</td>
+<td><strong>53</strong></td>
+<td>源码或文档可见</td>
+<td>地面站（Windows）</td>
+<td></td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="https://github.com/ArduPilot/ardupilot">ArduPilot/ardupilot</a></td>
+<td>16,601</td>
+<td>GPL-3.0</td>
+<td>209b64a 2026-12-16</td>
+<td>16</td>
+<td>16</td>
+<td>12</td>
+<td>8</td>
+<td><strong>52</strong></td>
+<td>源码或文档可见</td>
+<td>飞控固件</td>
+<td></td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="https://github.com/microsoft/farmvibes-ai">microsoft/farmvibes-ai</a></td>
+<td>922</td>
+<td>MIT</td>
+<td>e646b8d 2026-10-28</td>
+<td>18</td>
+<td>16</td>
+<td>10</td>
+<td>7</td>
+<td><strong>51</strong></td>
+<td>源码或文档可见</td>
+<td>农业遥感数据融合</td>
+<td></td>
+</tr>
+<tr>
+<td>13</td>
+<td><a href="https://github.com/mavlink/MAVSDK">mavlink/MAVSDK</a></td>
+<td>979</td>
+<td>BSD-3-Clause</td>
+<td>56afbf7 2026-12-16</td>
+<td>14</td>
+<td>16</td>
+<td>10</td>
+<td>9</td>
+<td><strong>49</strong></td>
+<td>源码或文档可见</td>
+<td>无人机控制 SDK</td>
+<td></td>
+</tr>
+<tr>
+<td>14</td>
+<td><a href="https://github.com/mavlink/mavlink">mavlink/mavlink</a></td>
+<td>2,495</td>
+<td>GitHub 未识别（NOASSERTION），读仓库 COPYING 原文</td>
+<td>ef5e12c 2026-12-17</td>
+<td>14</td>
+<td>16</td>
+<td>10</td>
+<td>8</td>
+<td><strong>48</strong></td>
+<td>源码或文档可见</td>
+<td>无人机通信协议</td>
+<td></td>
+</tr>
+<tr>
+<td>15</td>
+<td><a href="https://github.com/FarmBot/Farmbot-Web-App">FarmBot/Farmbot-Web-App</a></td>
+<td>984</td>
+<td>MIT</td>
+<td>eec181d 2026-12-10</td>
+<td>12</td>
+<td>14</td>
+<td>10</td>
+<td>8</td>
+<td><strong>44</strong></td>
+<td>源码或文档可见</td>
+<td>小型农机器人控制网页</td>
+<td></td>
+</tr>
+<tr>
+<td>16</td>
+<td><a href="https://github.com/ArduPilot/MAVProxy">ArduPilot/MAVProxy</a></td>
+<td>608</td>
+<td>GPL-3.0</td>
+<td>bbd68ed 2026-12-14</td>
+<td>12</td>
+<td>14</td>
+<td>10</td>
+<td>7</td>
+<td><strong>43</strong></td>
+<td>源码或文档可见</td>
+<td>命令行地面站</td>
+<td></td>
+</tr>
+<tr>
+<td>17</td>
+<td><a href="https://github.com/dronekit/dronekit-python">dronekit/dronekit-python</a></td>
+<td>1,962</td>
+<td>Apache-2.0</td>
+<td>243ce0a 2024-05-19</td>
+<td>12</td>
+<td>14</td>
+<td>8</td>
+<td>5</td>
+<td><strong>39</strong></td>
+<td>源码或文档可见</td>
+<td>Python 无人机控制库</td>
+<td>最近提交 2024-05</td>
+</tr>
+</tbody>
+</table>
+<p>每仓一张中文 SVG：<a href="media/repos/01.svg">01</a>、<a href="media/repos/02.svg">02</a>、<a href="media/repos/03.svg">03</a>、<a href="media/repos/04.svg">04</a>、<a href="media/repos/05.svg">05</a>、<a href="media/repos/06.svg">06</a>、<a href="media/repos/07.svg">07</a>、<a href="media/repos/08.svg">08</a>、<a href="media/repos/09.svg">09</a>、<a href="media/repos/10.svg">10</a>、<a href="media/repos/11.svg">11</a>、<a href="media/repos/12.svg">12</a>、<a href="media/repos/13.svg">13</a>、<a href="media/repos/14.svg">14</a>、<a href="media/repos/15.svg">15</a>、<a href="media/repos/16.svg">16</a>、<a href="media/repos/17.svg">17</a></p>
+<p><figure class="fig"><img alt="三分支图：正常、超时、人工退回" src="media/branches.svg" width="680" height="470" loading="lazy"><figcaption>一条规则更新的三条分支（SVG 示意图）</figcaption></figure></p>
+<details class="rcards"><summary>展开 17 张仓库评分卡（SVG）</summary><div class="rgrid"><figure><img src="media/repos/01.svg" alt="simonw/datasette 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/02.svg" alt="dgtlmoon/changedetection.io 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/03.svg" alt="frictionlessdata/frictionless-py 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/04.svg" alt="farmOS/farmOS 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/05.svg" alt="OpenDroneMap/WebODM 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/06.svg" alt="mavlink/qgroundcontrol 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/07.svg" alt="qgis/QGIS 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/08.svg" alt="OpenDroneMap/ODM 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/09.svg" alt="PX4/PX4-Autopilot 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/10.svg" alt="ArduPilot/MissionPlanner 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/11.svg" alt="ArduPilot/ardupilot 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/12.svg" alt="microsoft/farmvibes-ai 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/13.svg" alt="mavlink/MAVSDK 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/14.svg" alt="mavlink/mavlink 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/15.svg" alt="FarmBot/Farmbot-Web-App 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/16.svg" alt="ArduPilot/MAVProxy 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/17.svg" alt="dronekit/dronekit-python 评分卡" width="560" height="260" loading="lazy"></figure></div></details><h3>Top 3 实测</h3>
+<ol>
+<li><strong>simonw/datasette — 实测通过</strong>。命令：pip install datasette sqlite-utils &amp;&amp; cd trials/t3 &amp;&amp; sh run_t3.sh <venv 的 bin 目录>。把索引导出成 CSV（node export_csv.cjs），用 sqlite-utils 导入 SQLite，再用 datasette --get 不起服务直接查：按「地区=湖北」查到 1 行；按状态分组：现行 3、待核验 3、已过期（对话所述） 2、即将到期 2。datasette 0.65.7。</li>
+<li><strong>dgtlmoon/changedetection.io — 实测受限</strong>。原因：它是要长期运行的服务端应用，本站不在这台机器上部署服务，也不对政府网站做持续抓取。可复制命令（在你自己的电脑上，来自官方 README）：docker run -d --restart always -p "127.0.0.1:5000:5000" -v datastore-volume:/datastore --name changedetection.io docker.io/dgtlmoon/changedetection.io ，然后打开 http://127.0.0.1:5000 ，把 A 区每条规则的官方链接加进去，检查间隔建议设为每天一次以内（建议值），遵守对方网站的 robots.txt。许可 Apache-2.0。</li>
+<li><strong>frictionlessdata/frictionless-py — 实测通过</strong>。命令同上（pip install frictionless）。按 trials/t3/rules.schema.json 校验：正确的表 10 行、0 个错误；故意改坏的表（状态写成「有效」、地区写成「湖北省」）报出 2 个错误（constraint-error、constraint-error）。frictionless 5.21.0。</li>
+</ol>
+<h3>最值得移植的机制</h3>
+<ul>
+<li><strong>frictionless 的表结构约束</strong>：给索引定一份 schema（地区、状态、核验只能取固定值，名称唯一），每次更新先校验再发布。本站 t3 故意把「现行」改成「有效」、「湖北」改成「湖北省」，校验抓出 2 处 constraint-error。</li>
+<li><strong>datasette 的「表即接口」</strong>：索引 CSV 导入 SQLite 后，每个筛选条件都是一个可分享的 URL（如按地区=湖北），不用自己写后端。</li>
+<li><strong>changedetection.io 的页面变化监控</strong>：给每条规则的官方链接设一个监控，页面一变就提醒人工复核，解决「索引过时」这个最大风险。</li>
+</ul>
+<h2 id="s04">04 第一性原理 7 问</h2>
+<ol>
+<li><strong>用户真正要的结果是什么？</strong> 「我能不能飞、要办什么、花多少钱、多久回本」四个答案，而不是资料本身。</li>
+<li><strong>最小的可信单元是什么？</strong> 一条带官方链接、生效日、适用范围的规则。没有链接的条目只能标「待核验」，不能参与判定。</li>
+<li><strong>哪些是硬约束？</strong> 条例原文：常规农用 = 最大起飞重量 ≤150 kg 的农用机，在农林牧渔区域上方适飞空域内作业；农用机定义是真高 ≤30 m、平飞 ≤50 km/h、半径 ≤2000 m。这些直接写成判定规则。</li>
+<li><strong>哪些是假设？</strong> 价格、成本、服务单价、各地补贴是否还有效。全部作为可改的输入，不写死。</li>
+<li><strong>时间维度怎么处理？</strong> 每条存日期，按用户选的日期算状态；补贴类文件跟着实施期走。</li>
+<li><strong>最便宜的验证方法？</strong> 让 3 位准备买机的人用 B、C 区算一遍，看结论和他们从经销商那里听到的是否一致；不一致的地方就是价值所在。</li>
+<li><strong>什么情况说明这事不成立？</strong> 如果用户都直接问经销商、厂商已经把培训考证和补贴申报包办了，独立索引就没有付费空间，只能当引流内容。</li>
+</ol>
+<p><strong>结论与行动</strong>：先把「资质判定 + 补贴档次」做准，覆盖 3 个植保大省后再考虑收费；每条规则配页面监控，季度复核。</p>
+<h2 id="s05">05 网站与工具</h2>
+<ul>
+<li><strong>工具</strong>：页面顶部 A–D 四块，全部在浏览器本地运行，不上传任何数据；筛选和输入存在本机浏览器。</li>
+<li><strong>代码</strong>：lib/agri-core.js（时效判断、筛选、资质判定、补贴档次、回本、CSV 导出），data/rules.js（10 条资料 + 8 条说法核对），app.js（界面）。</li>
+<li><strong>视觉</strong>：农资编织袋·套色粗印（编织袋米白交叉织纹、农资绿、套印红、粗黑体、规格表方框、套色错位描边）。</li>
+<li><strong>插图</strong>：2 张，均标「AI 生成」。</li>
+<li><strong>报告</strong>：report.md；去 AI 味记录 iterations/ROUND_LOG.md；测试在 trials/。</li>
+</ul>
+<h2 id="s06">06 100 倍放大（只分析，不改代码）</h2>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>现在</th>
+<th>放大 100 倍后的问题</th>
+<th>应对（推断）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>资料条数</td>
+<td>10 条</td>
+<td>1000 条，31 个省 × 多年补贴</td>
+<td>改用 datasette + SQLite，前端分页</td>
+</tr>
+<tr>
+<td>更新</td>
+<td>人工抓取</td>
+<td>官方页面改版、链接失效</td>
+<td>changedetection.io 监控 + 每条记录最近核验日</td>
+</tr>
+<tr>
+<td>判定规则</td>
+<td>条例 + 运行规则 + 培训规定</td>
+<td>各地空域、禁飞区、地方性规定</td>
+<td>规则分层：全国硬规则 + 地区补充，地区条目必须有官方链接</td>
+</tr>
+<tr>
+<td>用户</td>
+<td>个人自查</td>
+<td>经销商、飞防公司批量使用</td>
+<td>导出带核验日期的 PDF，责任边界写清</td>
+</tr>
+<tr>
+<td>补贴</td>
+<td>湖北一省</td>
+<td>各省档次不同、年中调整</td>
+<td>档次表按省按日期存版本，回本测算选省份和日期</td>
+</tr>
+<tr>
+<td>法律风险</td>
+<td>免责声明</td>
+<td>用户按判定去作业出事</td>
+<td>明确「不是法律意见」，判定结果附原文条款</td>
+</tr>
+<tr>
+<td>维护成本</td>
+<td>一个人</td>
+<td>每月几十条变动</td>
+<td>只覆盖付费用户所在省份</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s07">07 20 项风险（对照 HMI 主线）</h2>
+<p>你的主线是游戏交互设计转汽车 HMI / 智能座舱。这个站和主线的关系是：练「复杂规则 → 可执行界面」和「数据来源透明」的能力，但领域知识不重合。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>风险</th>
+<th>和 HMI 主线的关系</th>
+<th>应对</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>政策变动导致索引过时</td>
+<td>无关</td>
+<td>页面监控 + 核验日期</td>
+</tr>
+<tr>
+<td>2</td>
+<td>资质判定错误被用户采信</td>
+<td>无关，但「安全相关判定要可追溯」和座舱一致</td>
+<td>每条判定附条文</td>
+</tr>
+<tr>
+<td>3</td>
+<td>对话数字被当成事实</td>
+<td>同类：座舱数据也要标来源</td>
+<td>未核验标签</td>
+</tr>
+<tr>
+<td>4</td>
+<td>占用转型时间</td>
+<td>直接冲突</td>
+<td>每周限 3 小时（建议值）</td>
+</tr>
+<tr>
+<td>5</td>
+<td>农业用户触达难</td>
+<td>无关</td>
+<td>先找线上植保群</td>
+</tr>
+<tr>
+<td>6</td>
+<td>厂商已包办培训和补贴申报</td>
+<td>无关</td>
+<td>转为内容引流</td>
+</tr>
+<tr>
+<td>7</td>
+<td>补贴各省不同，维护量大</td>
+<td>无关</td>
+<td>只做 3 个省</td>
+</tr>
+<tr>
+<td>8</td>
+<td>被误认为官方</td>
+<td>无关</td>
+<td>首屏写明非官方</td>
+</tr>
+<tr>
+<td>9</td>
+<td>引用政府页面的版权与转载</td>
+<td>无关</td>
+<td>只摘要 + 链接</td>
+</tr>
+<tr>
+<td>10</td>
+<td>作品集里放农业项目显得跑题</td>
+<td>直接相关</td>
+<td>只展示「规则可视化」方法，作为方法论案例</td>
+</tr>
+<tr>
+<td>11</td>
+<td>规则判定 UI 与座舱告警 UI 的相似性被高估</td>
+<td>相关</td>
+<td>面试时讲方法，不讲领域</td>
+</tr>
+<tr>
+<td>12</td>
+<td>移动端表格可读性差</td>
+<td>相关：车机屏幕也有小屏信息密度问题</td>
+<td>表格横向滚动 + 关键列前置</td>
+</tr>
+<tr>
+<td>13</td>
+<td>用户输入错误（单位 kg/L 混淆）</td>
+<td>相关：座舱输入容错</td>
+<td>字段旁写单位</td>
+</tr>
+<tr>
+<td>14</td>
+<td>回本测算被当成投资建议</td>
+<td>无关</td>
+<td>写明示例输入</td>
+</tr>
+<tr>
+<td>15</td>
+<td>AI 生成插图被当成真实机型</td>
+<td>无关</td>
+<td>标「AI 生成」+ 无品牌</td>
+</tr>
+<tr>
+<td>16</td>
+<td>收费后的售后责任</td>
+<td>无关</td>
+<td>先不收费</td>
+</tr>
+<tr>
+<td>17</td>
+<td>数据来源网站访问不稳定</td>
+<td>无关</td>
+<td>保存抓取快照 samples/</td>
+</tr>
+<tr>
+<td>18</td>
+<td>竞品（厂商 App、农机补贴 App）更权威</td>
+<td>无关</td>
+<td>做中立对照，不做替代</td>
+</tr>
+<tr>
+<td>19</td>
+<td>个人信息：官方页面含联系电话</td>
+<td>无关</td>
+<td>本站不转载电话邮箱</td>
+</tr>
+<tr>
+<td>20</td>
+<td>技能沉淀不到 HMI 作品集</td>
+<td>直接相关</td>
+<td>把「对话说法核对表」这种透明度设计写进作品集方法论</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s08">08 心智模型</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>模型</th>
+<th>在本站怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>第一性原理</td>
+<td>回到条文原文，不信二手总结</td>
+</tr>
+<tr>
+<td>2</td>
+<td>证据等级</td>
+<td>本站核验 &gt; 部分核验 &gt; 对话所述</td>
+</tr>
+<tr>
+<td>3</td>
+<td>时效衰减</td>
+<td>规则带日期，按日期算状态</td>
+</tr>
+<tr>
+<td>4</td>
+<td>适用范围</td>
+<td>每条写清管谁、管什么作业</td>
+</tr>
+<tr>
+<td>5</td>
+<td>反证优先</td>
+<td>先找对话说法和原文的矛盾</td>
+</tr>
+<tr>
+<td>6</td>
+<td>最小可行产品</td>
+<td>4 块工具，10 条资料</td>
+</tr>
+<tr>
+<td>7</td>
+<td>单位经济</td>
+<td>每亩毛利 × 亩数 vs 自付价</td>
+</tr>
+<tr>
+<td>8</td>
+<td>盈亏平衡</td>
+<td>回本亩数 = 自付 ÷ 每亩毛利</td>
+</tr>
+<tr>
+<td>9</td>
+<td>敏感性分析</td>
+<td>单价从 8 降到 3.5，回本从 3.2 年变成回不了本</td>
+</tr>
+<tr>
+<td>10</td>
+<td>安全边际</td>
+<td>回本测算不含维修、电池，提示只会更长</td>
+</tr>
+<tr>
+<td>11</td>
+<td>二阶效应</td>
+<td>补贴下调 → 二手机价格 → 飞防价格战（推断）</td>
+</tr>
+<tr>
+<td>12</td>
+<td>激励</td>
+<td>经销商讲资质可能偏向卖培训</td>
+</tr>
+<tr>
+<td>13</td>
+<td>委托代理</td>
+<td>生产者既卖机又发操作证</td>
+</tr>
+<tr>
+<td>14</td>
+<td>路径依赖</td>
+<td>旧 AOPA 证体系的用户习惯</td>
+</tr>
+<tr>
+<td>15</td>
+<td>长尾</td>
+<td>地方政策条目多、单条用户少</td>
+</tr>
+<tr>
+<td>16</td>
+<td>飞轮</td>
+<td>用户纠错 → 索引更准 → 更多用户</td>
+</tr>
+<tr>
+<td>17</td>
+<td>可逆性</td>
+<td>免费先行，收费可以晚加</td>
+</tr>
+<tr>
+<td>18</td>
+<td>机会成本</td>
+<td>每小时投入对比 HMI 作品集</td>
+</tr>
+<tr>
+<td>19</td>
+<td>奥卡姆剃刀</td>
+<td>判定只用 7 个条件</td>
+</tr>
+<tr>
+<td>20</td>
+<td>清单</td>
+<td>资质判定就是一张可执行清单</td>
+</tr>
+<tr>
+<td>额外</td>
+<td>地图不是疆域</td>
+<td>索引是政策的简化，最终以原文为准</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s09">09 5 轮去 AI 味</h2>
+<ul>
+<li>R1：浏览器自动请求 /favicon.ico 得到 404，控制台报错，t1「页面脚本无错误」一项失败（37/38）</li>
+<li>R2：索引表「生效」「到期」两列太窄，2024-01-01 被折成「2024-」「01-01」两行，扫一眼像两个数</li>
+<li>R3：没有到期日的法规「到期」列写「未设」，看起来像本站漏填了数据</li>
+<li>R4：资质判定里「机型分类」和「最大起飞重量」各填各的，填 90 kg 再选「小型」也照常出结论，保险结论会跟着错</li>
+<li>R5：把日期改到 2027 年后，补贴文件移到过期区，但说明栏只重复适用范围，看不出为什么算过期</li>
+</ul>
+<p>详细记录见 iterations/ROUND_LOG.md。</p>
+<h2 id="verify">10 验证</h2>
+<table>
+<thead>
+<tr>
+<th>检查</th>
+<th>结果</th>
+<th>记录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>t1 核心单元 + 页面端到端（本地 Chromium）</td>
+<td>42/42</td>
+<td>trials/t1_result.json</td>
+</tr>
+<tr>
+<td>t3 Top 3 实测</td>
+<td>datasette 实测通过 / changedetection.io 实测受限 / frictionless 实测通过</td>
+<td>trials/t3_result.json、trials/t3/</td>
+</tr>
+<tr>
+<td>t5 页面检查（本地）：axe WCAG 2.1 AA 违规 0；390px 横向溢出 无（390）；脚本错误 0；对外请求 0</td>
+<td>通过</td>
+<td>trials/t5_result.json</td>
+</tr>
+</tbody>
+</table>
+<h2>需要你本人确认</h2>
+<ul>
+<li>对话附件（Markdown + Excel）本站拿不到，如果你手上有，可以补进索引。</li>
+<li>对话说「商业经营需 CAAC 执照」与条例第十六条不一致，本站按条文写；如需正式结论请咨询当地民航或农业农村部门。</li>
+<li>「每 2 年审验」、中央补贴 6000—14400 元、设备价、成本和服务单价均未核验。</li>
+<li>2024—2026 补贴实施意见的到期日 2026-12-31 是按文件名推断的；2027 年起的新政策需要另查。</li>
+</ul>
+</article>
+</main>
+<footer class="foot"><p>代码 MIT 许可。规则以官方发布的原文为准；本站不是法律意见。<a href="report.md">report.md</a> · <a href="iterations/ROUND_LOG.md">ROUND_LOG</a> · <a href="https://github.com/wulinjun007/chat-26-agri-drone-rule-index">GitHub</a></p></footer>
+<script src="assets/img-data.js"></script>
+<script>document.querySelectorAll('img[data-img]').forEach(function(i){var s=window.IMG&&window.IMG[i.dataset.img];if(s)i.src=s;});</script>
+<script src="data/rules.js"></script>
+<script src="lib/agri-core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

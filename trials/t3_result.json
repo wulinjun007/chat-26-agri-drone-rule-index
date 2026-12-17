@@ -1,0 +1,34 @@
+{
+ "frictionless": {
+  "version": "5.21.0",
+  "valid_rows": 10,
+  "valid_errors": 0,
+  "bad_errors": 2,
+  "bad_types": [
+   "constraint-error",
+   "constraint-error"
+  ]
+ },
+ "datasette": {
+  "version": "0.65.7",
+  "hubei_rows": 1,
+  "status_counts": [
+   {
+    "状态": "现行",
+    "n": 3
+   },
+   {
+    "状态": "待核验",
+    "n": 3
+   },
+   {
+    "状态": "已过期（对话所述）",
+    "n": 2
+   },
+   {
+    "状态": "即将到期",
+    "n": 2
+   }
+  ]
+ }
+}

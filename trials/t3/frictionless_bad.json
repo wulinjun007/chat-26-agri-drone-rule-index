@@ -1,0 +1,106 @@
+{
+  "valid": false,
+  "stats": {
+    "tasks": 1,
+    "errors": 2,
+    "warnings": 0,
+    "seconds": 0.094
+  },
+  "warnings": [],
+  "errors": [],
+  "tasks": [
+    {
+      "name": "rules_bad",
+      "type": "table",
+      "valid": false,
+      "place": "rules_bad.csv",
+      "labels": [
+        "名称",
+        "发布机关",
+        "类型",
+        "生效",
+        "到期",
+        "地区",
+        "使用目的",
+        "设备类别",
+        "应用行业",
+        "状态",
+        "核验",
+        "官方链接"
+      ],
+      "stats": {
+        "errors": 2,
+        "warnings": 0,
+        "seconds": 0.094,
+        "md5": "4d1b55351432d40ab39fd285ed6299c7",
+        "sha256": "cd72793de6af5f0d4848714b5adcd2fc9241192808820ffcc8c92fd09ad4c815",
+        "bytes": 2918,
+        "fields": 12,
+        "rows": 10
+      },
+      "warnings": [],
+      "errors": [
+        {
+          "type": "constraint-error",
+          "title": "Constraint Error",
+          "description": "A field value does not conform to a constraint.",
+          "message": "The cell \"有效\" in row at position \"2\" and field \"状态\" at position \"10\" does not conform to a constraint: constraint \"enum\" is \"['现行', '即将到期', '未生效', '已过期', '已过期（对话所述）', '待核验']\"",
+          "tags": [
+            "#table",
+            "#row",
+            "#cell"
+          ],
+          "note": "constraint \"enum\" is \"['现行', '即将到期', '未生效', '已过期', '已过期（对话所述）', '待核验']\"",
+          "cells": [
+            "无人驾驶航空器飞行管理暂行条例",
+            "国务院、中央军委（国令第761号）",
+            "行政法规",
+            "2024-01-01",
+            "",
+            "全国",
+            "植保喷洒/播种撒肥/吊运/监测测绘",
+            "常规农用（≤150 kg）/超出常规农用",
+            "大田/经济作物/水产/林业",
+            "有效",
+            "site",
+            "https://www.gov.cn/zhengce/zhengceku/202306/content_6888800.htm"
+          ],
+          "rowNumber": 2,
+          "cell": "有效",
+          "fieldName": "状态",
+          "fieldNumber": 10
+        },
+        {
+          "type": "constraint-error",
+          "title": "Constraint Error",
+          "description": "A field value does not conform to a constraint.",
+          "message": "The cell \"湖北省\" in row at position \"6\" and field \"地区\" at position \"6\" does not conform to a constraint: constraint \"enum\" is \"['全国', '湖北', '四川', '广东', '上海']\"",
+          "tags": [
+            "#table",
+            "#row",
+            "#cell"
+          ],
+          "note": "constraint \"enum\" is \"['全国', '湖北', '四川', '广东', '上海']\"",
+          "cells": [
+            "湖北：调整农用（植保）无人驾驶航空器等机具补贴额一览表（公示）",
+            "湖北省农业农村厅（潜江市政府网站转载）",
+            "地方公示",
+            "2026-01-28（公示日期）",
+            "2026-12-31（推断：随 2024—2026 实施意见）",
+            "湖北省",
+            "植保喷洒/播种撒肥",
+            "常规农用（≤150 kg）",
+            "大田/经济作物",
+            "即将到期",
+            "site",
+            "https://www.hbqj.gov.cn/ylhq/zfxxgk/fdzdgknr/ggzypz_36251/snbt_36257/202602/t20260210_5874937.html"
+          ],
+          "rowNumber": 6,
+          "cell": "湖北省",
+          "fieldName": "地区",
+          "fieldNumber": 6
+        }
+      ]
+    }
+  ]
+}
