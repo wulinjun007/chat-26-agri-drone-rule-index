@@ -1,0 +1,218 @@
+{
+  "at": "2026-12-17T10:32:32.734Z",
+  "base": "https://wulinjun007.github.io/chat-26-agri-drone-rule-index/",
+  "passed": 42,
+  "total": 42,
+  "results": [
+    {
+      "name": "条例 2023-12-31 未生效、2024-01-01 现行",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "培训规定 2025-01-22 未生效、2025-01-23 现行",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "补贴实施意见：2026-12-17 即将到期（60 天内）",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "补贴实施意见：2026-06-01 现行；2027-01-01 已过期",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "提前天数改成 30 天：2026-11-15 仍为现行",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "对话所述的旧规则显示「已过期（对话所述）」",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "没有日期的对话条目为「待核验」",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "选湖北：显示全国 + 湖北，不显示四川",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "选吊运：不含培训规定和补贴",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "只看本站核验：4 条",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "每条有官方链接或标为对话所述",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "每条都有适用范围和生效信息（或标为对话所述）",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "90 kg 农用、适飞空域：常规农用，不要执照，要投保",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "常规农用 + 经营性：提示对话「商业经营需执照」与条例不一致",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "151 kg：不属于常规农用，需要执照",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "真高 31 m：不属于常规农用",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "不在适飞空域：不属于常规农用",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "轻型 + 非经营性：不强制投保",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "90 kg 选「小型」：提示分类和重量对不上（至少中型）",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "160 kg 选「中型」：提示至少大型；选「大型」不提示",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "湖北档次：9L→0，10L→4000，29.9L→6000，30L→8000，50L→10400",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "回本：自付 38000，每亩 4 元，一年 12000，3.2 年，9500 亩",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "单价低于成本：回不了本",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "复算对话：8 元/亩成本 vs 3.5—10 元/亩 → -4.5 到 +2",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "对话套装价 3.2—6 万中间值为 4.6 万",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "CSV 有表头且引号转义",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "默认：现行区 8 行，过期区 2 行",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "条例的到期列写「未规定期限」，日期不折行",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "计数行写明按 2026-12-17 判断",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "选湖北后不显示四川条目",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "日期改到 2027-01-05：两份补贴文件移到过期区",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "过期区写明到期日 2026-12-31 已过",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "资质判定默认显示「属于常规农用作业」",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "改成 160 kg 后显示「不属于」和执照要求",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "回本默认 3.2 年",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "药箱改 55L：补贴自动带出 10400",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "单价 3.5：显示回不了本",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "对话复算区显示 -4.5 和 +2",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "核对表 8 条，含 1 条不一致",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "刷新后筛选和输入保留",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "导出 CSV：表头 + 当前筛选的行，含湖北公示",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "页面脚本无错误",
+      "pass": true,
+      "info": []
+    }
+  ]
+}
